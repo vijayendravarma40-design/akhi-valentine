@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AKHI 💕 Valentine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffc1cc, #ffe4e1, #ffb6c1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px;
+      border-radius: 25px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      max-width: 500px;
+      position: relative;
+      z-index: 2;
+    }
+
+    h1 {
+      color: #e91e63;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #555;
+      font-size: 18px;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background-color: #ff4081;
+      color: white;
+    }
+
+    .yes:hover {
+      background-color: #e91e63;
+    }
+
+    .no {
+      background-color: #eee;
+      position: absolute;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -50px;
+      font-size: 24px;
+      animation: floatUp 6s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-110vh); opacity: 0; }
+    }
+
+    .celebrate {
+      font-size: 22px;
+      color: #e91e63;
+      font-weight: 600;
+      margin-top: 15px;
+    }
+
+  </style>
+</head>
+<body>
+
+  <audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card">
+    <h1>AKHI 💕 Will You Be My Valentine?</h1>
+    <p>You are my favorite notification, my daily happiness, and my forever pookie 🥺💖</p>
+    <p>Life without you? Error 404: Happiness not found 😭💔</p>
+
+    <div class="buttons">
+      <button class="yes" onclick="sayYes()">YES 😍💍</button>
+      <button class="no" id="noBtn" onmouseover="moveNo()">NO 😜</button>
+    </div>
+
+    <div id="celebration"></div>
+
+    <button onclick="playMusic()" style="margin-top:15px; background:#ffb6c1;">🎵 Tap for Romantic Music</button>
+  </div>
+
+  <script>
+    function moveNo() {
+      const btn = document.getElementById('noBtn');
+      const x = Math.random() * 300 - 150;
+      const y = Math.random() * 200 - 100;
+      btn.style.transform = `translate(${x}px, ${y}px)`;
+    }
+
+    function sayYes() {
+      document.getElementById('celebration').innerHTML = "<div class='celebrate'>YAYYYY AKHI SAID YESSS 😭💖🏆<br>Cutest couple award goes to us 😌💕</div>";
+    }
+
+    function playMusic() {
+      document.getElementById('bgMusic').play();
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.innerHTML = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 6000);
+    }, 500);
+  </script>
+
+</body>
+</html>
